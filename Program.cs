@@ -7,15 +7,26 @@ class Program
     // Пример: ряд "XX.#X.X" → 2
     static int FreeInRow(char[,] plan, int row)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int count = 0;
+
+        for (int c = 0; c < plan.GetLength(1); c++)
+        {
+            if (plan[row, c] == '.')
+                count++;
+        }
+
+        return count;
     }
 
     // 2) Сколько свободных мест во всём классе.
     static int FreeTotal(char[,] plan)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int total = 0;
+
+        for (int r = 0; r < plan.GetLength(0); r++)
+            total += FreeInRow(plan, r);
+
+        return total;
     }
 
     // 3) Первые два свободных места рядом в одном ряду, чтобы команда села вместе.
@@ -23,16 +34,29 @@ class Program
     // Пример: "ряд 3, места 6 и 7"; если таких мест нет — "нет"
     static string FindPair(char[,] plan)
     {
-        // TODO: напишите решение здесь
-        return "";
+        for (int r = 0; r < plan.GetLength(0); r++)
+        {
+            // Берём пары соседних мест (c и c + 1), поэтому останавливаемся на предпоследнем
+            for (int c = 0; c < plan.GetLength(1) - 1; c++)
+            {
+                if (plan[r, c] == '.' && plan[r, c + 1] == '.')
+                    return $"ряд {r + 1}, места {c + 1} и {c + 2}";
+            }
+        }
+
+        return "нет";
     }
 
     // 4) Ряд с индексом row для печати: номер ряда, " | " и клетки через пробел.
     // Пример: PlanLine(plan, 0) → "1 | X X . # X . X"
     static string PlanLine(char[,] plan, int row)
     {
-        // TODO: напишите решение здесь
-        return "";
+        string line = (row + 1) + " |";
+
+        for (int c = 0; c < plan.GetLength(1); c++)
+            line += " " + plan[row, c];
+
+        return line;
     }
 
     static void Main()
